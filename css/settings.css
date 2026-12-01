@@ -113,3 +113,17 @@
 
 @media(max-width:360px){.sg button{padding:7px 9px}.thg{gap:6px}}
 @media(prefers-reduced-motion:reduce){#sm.in{animation:none}.st .gi,.thc,.fsb,.sg button,.sw,.sw i{transition:none}.st.run .gi{animation:none}}
+
+/* ===== Verzia a aktualizácie ===== */
+#verm.ok #vers:before,#verm.new #vers:before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;vertical-align:.05em}
+#verm.ok #vers:before{background:#5fb86d}
+#verm.new #vers:before{background:#f0b84a}
+#sm .smo #vers[hidden]{display:none}
+.ib.st.upd .offd,.lang.st.upd .offd{display:block;background:#f0b84a}
+#upd{position:fixed;left:10px;right:10px;margin:0 auto;width:max-content;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;display:flex;align-items:center;gap:10px;max-width:min(calc(100vw - 20px),460px);padding:9px 10px 9px 16px;border-radius:22px;background:color-mix(in srgb,var(--card) 94%,transparent);color:var(--ink);border:1px solid var(--gold);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:var(--shadow),0 0 18px -4px var(--glow);font-size:.84em}
+#upd[hidden]{display:none}
+#upd #updt{flex:1;min-width:0}
+#upd button{all:unset;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#upd #updb{padding:7px 14px;border-radius:16px;background:var(--gold-grad);color:#241a0a;font:700 .8em Cinzel,Georgia,serif;letter-spacing:.06em}
+#upd #updx{width:30px;height:30px;text-align:center;line-height:30px;font-size:1.3em;color:var(--mute);border-radius:50%}
+#upd button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}

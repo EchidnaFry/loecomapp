@@ -8,7 +8,7 @@ const TT={
   thn:['Auto','Tmavá','Sépia','Svetlá'],fsm:'Zmenšiť písmo',fsp:'Zväčšiť písmo',fsr:'Obnoviť pôvodnú veľkosť písma',
   snd:'ZVUK TLAČIDIEL',mus:'HUDBA NA POZADÍ',vol:'HLASITOSŤ',
   clr:'Vymazať uložený postup',clrs:'História, záložky a tracker vo všetkých knihách',
-  abt:'O aplikácii',abts:'Práva a ukladanie dát',back:'Späť',close:'Zavrieť',open:'Nastavenia',
+  abt:'O aplikácii',abts:'Práva a ukladanie dát',ver:'Verzia',back:'Späť',close:'Zavrieť',open:'Nastavenia',
   q:'Vymazať postup, históriu, záložky a tracker vo všetkých knihách? Nastavenia zostanú. Toto sa nedá vrátiť.',y:'Vymazať',n:'Zrušiť',done:'Uložený postup je vymazaný.',
   ab:'<h3>Lands of Evershade<br>Companion App</h3>'+
    '<p>Fanúšikovský sprievodca svetom Evershade: príbehy, tvorba postavy, pravidlá, komiks a Player’s Handbook. Po slovensky aj po anglicky a bez internetu.</p>'+
@@ -19,7 +19,7 @@ const TT={
   thn:['Auto','Dark','Sepia','Light'],fsm:'Smaller text',fsp:'Larger text',fsr:'Reset text size',
   snd:'BUTTON SOUNDS',mus:'BACKGROUND MUSIC',vol:'VOLUME',
   clr:'Clear saved progress',clrs:'History, bookmarks and tracker in every book',
-  abt:'About',abts:'Rights and how data is stored',back:'Back',close:'Close',open:'Settings',
+  abt:'About',abts:'Rights and how data is stored',ver:'Version',back:'Back',close:'Close',open:'Settings',
   q:'Clear progress, history, bookmarks and tracker in every book? Your settings stay. This cannot be undone.',y:'Clear',n:'Cancel',done:'Saved progress cleared.',
   ab:'<h3>Lands of Evershade<br>Companion App</h3>'+
    '<p>A fan-made companion to the world of Evershade: stories, character creation, rules, the comic and the Player’s Handbook. In Slovak and English, and it works offline.</p>'+
@@ -53,7 +53,7 @@ function paint(){const x=T();
  const c=$s('smc'),a=$s('sma0');
  c.querySelector('b').textContent=x.clr;c.querySelector('small').textContent=x.clrs;
  a.querySelector('b').textContent=x.abt;a.querySelector('small').textContent=x.abts;
- $s('sma').innerHTML=x.ab}
+ $s('sma').innerHTML=x.ab+'<p class="smf">'+x.ver+' '+(window.APP_VERSION||'')+'</p>'}
 
 /* poloha pod ikonou, ktorá okno otvorila */
 function place(){if(!isOpen||!anchor)return;

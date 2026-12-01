@@ -9,13 +9,17 @@ const TT={
   oe:'Niečo sa nestiahlo. Skús znova.',os:'Stiahni apku do zariadenia, aby fungovala bez internetu.',
   go:'Stiahnuť pre offline',re:'Skúsiť znova',inst:'Inštalovať na plochu',
   ios:'Na plochu: Zdieľať → Pridať na plochu.',and:'Na plochu: menu prehliadača → Inštalovať aplikáciu.',
-  inst_ok:'Nainštalované na ploche.',upd:'Dostupná je nová verzia, obnov stránku',
+  inst_ok:'Nainštalované na ploche.',
+  vt:'VERZIA',vcur:v=>'Verzia '+v,vbusy:'Kontrolujem…',vok:'Máš najnovšiu verziu.',vnew:v=>'Dostupná nová verzia '+v+'.',verr:'Nepodarilo sa skontrolovať. Si online?',
+  vchk:'Skontrolovať aktualizácie',vgo:v=>'Aktualizovať na '+v,ut:v=>'Dostupná nová verzia '+v,ub:'Aktualizovať',
   nosw:'Sťahovanie funguje, len keď je apka otvorená cez webovú adresu (nie ako súbor z disku). Súbor z disku offline funguje sám.'},
  en:{ot:'OFFLINE & INSTALL',od:p=>'Downloading… '+p+'%',or:'Done, the app works without internet.',
   oe:'Something did not download. Try again.',os:'Save the app on this device so it works without internet.',
   go:'Download for offline',re:'Try again',inst:'Install to home screen',
   ios:'To home screen: Share → Add to Home Screen.',and:'To home screen: browser menu → Install app.',
-  inst_ok:'Installed on your home screen.',upd:'A new version is available, reload the page',
+  inst_ok:'Installed on your home screen.',
+  vt:'VERSION',vcur:v=>'Version '+v,vbusy:'Checking…',vok:'You have the latest version.',vnew:v=>'New version '+v+' available.',verr:'Could not check. Are you online?',
+  vchk:'Check for updates',vgo:v=>'Update to '+v,ut:v=>'New version '+v+' available',ub:'Update',
   nosw:'Downloading works only when the app is opened from a web address (not as a file from disk). A file on disk already works offline.'}};
 const T=()=>TT[S.lang==='en'?'en':'sk'];
 const $i=id=>document.getElementById(id);
@@ -52,11 +56,45 @@ if(sw){
   paint()});
  window.addEventListener('load',()=>{
   navigator.serviceWorker.register('sw.js').then(reg=>{
-   reg.addEventListener('updatefound',()=>{const n=reg.installing;if(n)n.addEventListener('statechange',()=>{if(n.state==='installed'&&navigator.serviceWorker.controller)toast(T().upd)})});
+   reg0=reg;setTimeout(()=>check(false),1500);
    return navigator.serviceWorker.ready}).then(reg=>{
    /* nič sa nesťahuje samo; len zistíme, či už je stiahnuté (a požiadame o trvalé úložisko) */
    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(_){}
    if(reg.active)reg.active.postMessage({type:'status'})}).catch(()=>{paint()})})}
-const l0=applyLang;applyLang=function(){const x=l0.apply(this,arguments);try{paint()}catch(e){}return x};
-paint();
+/* ===== Verzia a aktualizácie =====
+   Apka porovná svoju verziu (APP_VERSION v js/version.js) s tou, čo je práve na webe.
+   Kontrola beží po spustení, pri návrate do apky (najviac raz za 30 min) a na tlačidlo v Nastaveniach. */
+const CUR=typeof APP_VERSION==='string'?APP_VERSION:'0.0.0';
+let reg0=null,latest=null,vbusy=false,verr=false,vdone=false,vlast=0,dismissed=null;
+const vnum=v=>String(v).split('.').map(n=>parseInt(n,10)||0);
+const vnewer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
+const hasNew=()=>!!latest&&vnewer(latest,CUR);
+function paintV(){const t=T(),m=$i('verm');if(!m)return;const n=hasNew();
+ m.classList.toggle('ok',vdone&&!n&&!verr);m.classList.toggle('new',n);
+ document.querySelectorAll('[data-st]').forEach(o=>o.classList.toggle('upd',n));
+ $i('vert').textContent=t.vt+' '+CUR;
+ $i('vers').textContent=vbusy?t.vbusy:n?t.vnew(latest):verr?t.verr:vdone?t.vok:'';
+ $i('vers').hidden=!$i('vers').textContent;
+ const b=$i('verb');b.textContent=n?t.vgo(latest):t.vchk;b.hidden=!sw;b.disabled=vbusy;b.style.opacity=vbusy?.5:1;
+ const u=$i('upd');if(u){$i('updt').textContent=n?t.ut(latest):'';$i('updb').textContent=t.ub;u.hidden=!(n&&dismissed!==latest)}}
+async function check(manual){
+ if(!sw||vbusy)return;vbusy=true;verr=false;paintV();
+ try{
+  if(reg0)reg0.update().catch(()=>{});
+  const r=await fetch('js/version.js',{cache:'no-store'});if(!r.ok)throw 0;
+  const m=/APP_VERSION\s*=\s*['"]([^'"]+)['"]/.exec(await r.text());if(!m)throw 0;
+  latest=m[1];vdone=true;
+ }catch(_){verr=!!manual}
+ vbusy=false;vlast=Date.now();paintV()}
+function applyUpdate(){const go=()=>location.reload();
+ /* postup (história, tracker, záložky) je v localStorage, takže po obnovení zostane */
+ if(reg0)reg0.update().then(()=>setTimeout(go,300),go);else go()}
+$i('verb').onclick=()=>{if(hasNew())applyUpdate();else check(true)};
+$i('updb').onclick=applyUpdate;
+$i('updx').onclick=()=>{dismissed=latest;paintV()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-vlast>30*60*1000)check(false)});
+window.addEventListener('online',()=>check(false));
+
+const l0=applyLang;applyLang=function(){const x=l0.apply(this,arguments);try{paint();paintV()}catch(e){}return x};
+paint();paintV();
 })();
