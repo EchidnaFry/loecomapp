@@ -1,0 +1,48 @@
+/* ===== Počítač / veľká obrazovka (od 1000 px) =====
+   Mobilná verzia sa nemení. Tu sa len rozšíri rozloženie a pridajú sa drobnosti pre myš. */
+@media(min-width:1000px){
+ .scr{max-width:900px;padding-left:24px;padding-right:24px}
+ .top{margin:-18px -24px 18px;padding:8px 14px}
+ .top b{font-size:.7em}
+ .ban{margin-left:-24px;margin-right:-24px;height:150px}
+
+ /* domov: široký hero ako obrázkový banner, 2×2 karty */
+ #home{max-width:1020px;padding-top:28px}
+ .hero{margin:0 0 22px;height:360px;border-radius:22px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);box-shadow:var(--shadow,0 10px 30px -12px rgba(0,0,0,.5))}
+ .hero-art{background-position:46% 60%}
+ .hero-t .ev{font-size:3.1em}.hero-t .lo{font-size:1em}.hero-t .sb{font-size:.6em;margin-top:10px}
+ .hero-t{bottom:14px}
+ .hero .lang{top:16px;right:18px}.hero .lang.gl{right:76px}
+ .menu{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ .mr{display:contents}
+ .mc.sm,.mc.wide{padding:20px 22px;min-height:150px}
+ .mc.sm:before{top:0;bottom:0;left:auto;right:0;width:46%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 62%);mask-image:linear-gradient(90deg,transparent,#000 62%)}
+ .mc.sm .mt,.mc.wide .mt{max-width:60%}
+ .mh b{font-size:.88em}.mc small{font-size:.95em}
+ #home h2{margin-top:34px}
+ .mc:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(0,0,0,.55)}
+
+ /* čítanie príbehu: príjemná šírka riadku, väčšie písmo */
+ #book,#read{max-width:760px}
+ #r,#hvr{font-size:1.08em;line-height:1.55}
+ .bar>div{max-width:760px}
+
+ /* strany komiksu a rulebooku: celá strana sa zmestí do okna */
+ #cm .ban,#rl .ban{height:90px}
+ #cmi,#rlp{width:auto;max-width:100%;margin:0 auto}
+ #cmi{max-height:calc(100vh - 270px)}
+ #rlp{max-height:calc(100vh - 350px)}
+
+ /* ostatné obrazovky */
+ #cc,#rl{max-width:960px}
+ #cm,#ph{max-width:820px}
+}
+@media(min-width:1400px){
+ #home{max-width:1120px}
+ .hero{height:400px}
+}
+/* myš: jemné zvýraznenie kliknuteľných kariet */
+@media(hover:hover) and (pointer:fine){
+ .sc:hover{transform:translateX(3px)}
+ .sc{transition:border-color .2s,transform .15s}
+}

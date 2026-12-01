@@ -1,0 +1,10 @@
+/* Ilustrácie pre pozadia (CSS premenné). Cesty sú relatívne k tomuto súboru. */
+:root{
+--a-hero:url(../assets/art/hero.jpg);
+--a-cc:url(../assets/art/cc.jpg);
+--a-cm:url(../assets/art/cm.jpg);
+--a-rl:url(../assets/art/rl.jpg);
+--a-itw:url(../assets/art/itw.jpg);
+--a-aoh:url(../assets/art/aoh.jpg);
+--a-sol:url(../assets/art/sol.jpg);
+}

@@ -1,0 +1,45 @@
+/* ===== Player's Handbook · Entries: sekcia + rýchle okno počas hrania ===== */
+:is(#phr,#pqr) p,:is(#phr,#pqr) .li,:is(#phr,#pqr) .ch{margin:0 0 .7em}
+:is(#phr,#pqr) .li{padding-left:.9em}
+:is(#phr,#pqr).turn{animation:turn .45s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){:is(#phr,#pqr).turn{animation:none}}
+:is(#phr,#pqr) .phnf{color:var(--mute);font-style:italic;padding:14px 4px}
+/* odkazy na entries (chip) – v texte entry aj v texte príbehov */
+:is(#phr,#pqr) a[data-g],:is(#r,#hvr) a[data-p]{display:inline-block;min-width:1.9em;padding:0 .5em;margin:0 .1em;text-align:center;text-decoration:none;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:.8em;line-height:1.6;color:#25180a;background:var(--gold-grad,var(--acc));border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 4px rgba(0,0,0,.28);transition:transform .15s,filter .15s;vertical-align:.04em;cursor:pointer}
+:is(#phr,#pqr) a[data-g]:active,:is(#r,#hvr) a[data-p]:active{transform:scale(.92);filter:brightness(1.12)}
+#hvr a[data-p]{pointer-events:none}
+/* zadávanie čísla */
+.phlk{display:flex;gap:8px;align-items:stretch;margin:0 0 10px}
+.phlk .btn{width:auto;margin:0;padding:0 18px;text-align:center;flex:none}
+.pqp{flex:none;display:grid;place-items:center;min-width:1.6em;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:1.15em;color:var(--gold,var(--acc))}
+.phlk input,.pqrow input{text-transform:none;flex:1;min-width:0;font-size:1.1em;text-align:center;letter-spacing:.12em;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 8px}
+.phlk input:focus,.pqrow input:focus{outline:2px solid var(--acc);outline-offset:0}
+.phhint{color:var(--mute);font-size:.9em;margin:6px 2px 14px}
+/* navigácia v sekcii */
+#phv .rlnav{top:calc(env(safe-area-inset-top,0px) + 44px)}
+.phn{min-width:3.4em;text-align:center;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:1.25em;color:var(--gold,var(--acc))}
+#phv .rlnav button:disabled{opacity:.35}
+#phv .rlnav .gi{width:1.2em;height:1.2em;vertical-align:-.2em}
+/* chipy s číslami */
+.phcs{display:flex;flex-wrap:wrap;gap:7px}
+.phc{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font:700 .72em Cinzel,Georgia,serif;letter-spacing:.06em;cursor:pointer}
+.phc:active{background:color-mix(in srgb,var(--gold,var(--acc)) 22%,var(--card))}
+@media(hover:hover){.phc:hover{border-color:var(--gold,var(--acc))}}
+#phrec h3,#pqrec h3{font-size:.7em;letter-spacing:.16em;color:var(--mute);margin:18px 0 8px;text-transform:uppercase;font-weight:600}
+#phidx{margin:22px 0 40px}
+#phidx summary{cursor:pointer;font-size:.8em;letter-spacing:.15em;color:var(--mute);text-transform:uppercase;padding:8px 0}
+#phidx .phcs{margin-top:8px}
+/* ===== rýchle okno (spodný panel) – rovnaký vzhľad ako História ===== */
+#pq{position:fixed;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}#pq.on{display:flex}
+#pq>div{width:100%;max-width:600px;height:88vh;max-height:94vh;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--gold,var(--acc));border-bottom:0;border-radius:18px 18px 0 0;padding:16px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -14px 40px rgba(0,0,0,.5),inset 0 0 0 4px var(--card),inset 0 0 0 5px color-mix(in srgb,var(--gold,var(--acc)) 30%,transparent);animation:rise .3s both}
+#pq .tkh b{text-align:center}#pq .tkh .ib[hidden]{display:none}
+.pqrow{display:flex;gap:8px;align-items:stretch;margin:4px 0 8px}
+.pqrow .btn{width:auto;margin:0;padding:0 18px;text-align:center;flex:none}
+.pqbody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 2px 6px}
+.pqbody .num{margin-top:2px}
+#pq .tkf{margin-top:10px}#pq .tkf .btn{flex:1 1 100%}
+html.pqon,html.pqon body{overflow:hidden}
+/* tlačidlo v spodnej lište čítania */
+.bar #phb{padding:0 13px;display:grid;place-items:center}.bar #phb .gi{width:1.35em;height:1.35em}
+@media(prefers-reduced-motion:reduce){#pq>div{animation:none}}
+.phc.untr{opacity:.5}

@@ -1,0 +1,115 @@
+/* ===== Nastavenia: malé okno pod kolieskom (jazyk, téma, písmo, offline, o aplikácii) =====
+   Otvára sa hneď pod ikonou, bez tmavého podkladu, takže zmena témy a písma je vidieť naživo. */
+#sm{position:fixed;z-index:60;top:66px;right:12px;width:min(320px,calc(100vw - 20px));max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain;
+ box-sizing:border-box;padding:12px 14px 6px;border-radius:16px;background:var(--card);color:var(--ink);font-size:16px;line-height:1.3;transform-origin:top right;
+ border:1px solid color-mix(in srgb,var(--gold,var(--acc)) 60%,transparent);
+ box-shadow:var(--shadow,0 8px 22px -8px rgba(0,0,0,.6)),0 16px 36px -12px rgba(0,0,0,.6),inset 0 0 0 4px var(--card),inset 0 0 0 5px color-mix(in srgb,var(--gold,var(--acc)) 28%,transparent)}
+#sm[hidden]{display:none}
+#sm.in{animation:smin .18s cubic-bezier(.2,.8,.3,1) both}
+@keyframes smin{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+#sm:focus{outline:0}
+#sm [hidden]{display:none!important}
+
+/* hlavička */
+.smh{display:flex;align-items:center;gap:4px;margin:-4px -8px 2px}
+.smh b{flex:1;min-width:0;padding-left:10px;font:600 .74em Cinzel,Georgia,serif;letter-spacing:.2em;color:var(--gold,var(--acc))}
+.smh .ib{font-size:.9em;padding:6px 8px;flex:none}
+.smh #smb+b{padding-left:0}
+
+/* riadky */
+.smr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 2px;border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.smr:first-of-type{border-top:0}
+.smr.col{flex-direction:column;align-items:stretch;gap:10px}
+.sml{font:700 .68em Cinzel,Georgia,serif;letter-spacing:.14em;color:var(--mute)}
+
+/* jazyk */
+.sg{display:flex;gap:2px;padding:3px;border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,var(--card));border:1px solid color-mix(in srgb,var(--gold,var(--acc)) 35%,var(--line))}
+.sg button{all:unset;box-sizing:border-box;padding:7px 12px;border-radius:99px;font:700 .72em Cinzel,Georgia,serif;letter-spacing:.05em;color:var(--mute);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.sg button[aria-pressed=true]{background:var(--gold-grad,var(--gold));color:#25180a;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 3px rgba(0,0,0,.3)}
+.sg button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+
+/* téma */
+.thg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.thb{all:unset;box-sizing:border-box;display:block;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.thc{position:relative;isolation:isolate;display:grid;place-items:center;height:44px;border-radius:11px;background:var(--b);color:var(--i);border:1px solid color-mix(in srgb,var(--i) 30%,transparent);transition:transform .15s,box-shadow .2s}
+.thc b{font:700 1.05em Cinzel,Georgia,serif}
+.thc.a{background:linear-gradient(135deg,#15130f 50%,#f4ecda 50%);border-color:color-mix(in srgb,var(--mute) 60%,transparent)}
+.thc.a b{color:#fff;mix-blend-mode:difference}
+.thn{display:block;margin-top:6px;font-size:.78em;color:var(--mute)}
+.thb[aria-pressed=true] .thc{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold,var(--acc))}
+.thb[aria-pressed=true] .thn{color:var(--ink);font-weight:700}
+.thb:active .thc{transform:scale(.94)}
+.thb:focus-visible .thc{outline:2px solid var(--acc);outline-offset:4px}
+
+/* veľkosť písma */
+.fsg{display:flex;align-items:center;gap:4px}
+.fsb{all:unset;box-sizing:border-box;display:grid;place-items:center;width:42px;height:38px;border-radius:11px;border:1px solid color-mix(in srgb,var(--gold,var(--acc)) 35%,var(--line));background:var(--card);color:var(--ink);font:700 1.2em Cinzel,Georgia,serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .2s}
+.fsb.s{font-size:.82em}
+.fsb:active{transform:scale(.93);background:color-mix(in srgb,var(--gold,var(--acc)) 20%,var(--card))}
+.fsb:disabled{opacity:.35;cursor:default;transform:none}
+.fsb:focus-visible,.fsv:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fsv{all:unset;box-sizing:border-box;min-width:56px;padding:6px 2px;text-align:center;font:600 .9em Alegreya,Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);cursor:pointer;border-radius:8px}
+
+/* zvuk: vypínače a hlasitosť */
+.sw{all:unset;box-sizing:border-box;position:relative;flex:none;width:46px;height:27px;border-radius:99px;cursor:pointer;background:color-mix(in srgb,var(--bg) 60%,var(--line));border:1px solid color-mix(in srgb,var(--gold,var(--acc)) 35%,var(--line));transition:background .25s,border-color .25s;-webkit-tap-highlight-color:transparent}
+.sw i{position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:var(--mute);box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .28s cubic-bezier(.34,1.45,.5,1),background .25s}
+.sw[aria-checked=true]{background:color-mix(in srgb,var(--gold,var(--acc)) 30%,var(--card));border-color:var(--gold,var(--acc))}
+.sw[aria-checked=true] i{transform:translateX(19px);background:var(--gold-grad,var(--gold))}
+.sw:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rng{-webkit-appearance:none;appearance:none;flex:1;min-width:0;max-width:170px;height:26px;margin:0;background:transparent;cursor:pointer}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold,var(--acc)) var(--p,50%),color-mix(in srgb,var(--line) 85%,transparent) var(--p,50%))}
+.rng::-moz-range-track{height:4px;border-radius:4px;background:color-mix(in srgb,var(--line) 85%,transparent)}
+.rng::-moz-range-progress{height:4px;border-radius:4px;background:var(--gold,var(--acc))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;border:0;background:var(--gold-grad,var(--gold));box-shadow:0 1px 4px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+.rng::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:0;background:var(--gold,var(--acc));box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.rng:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+/* offline a inštalácia */
+#sm .smo{padding:12px 2px 12px;border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+#sm .smo b{display:block;font:700 .68em Cinzel,Georgia,serif;letter-spacing:.14em;color:var(--mute)}
+#sm .smo p{margin:7px 0 0;font-size:.88em;line-height:1.4}
+#sm .smo #offh{font-size:.8em;color:var(--mute)}
+#sm .smo #offh:empty{display:none}
+#sm .smo .btn{display:block;width:100%;margin:11px 0 0;padding:11px 14px;text-align:center;font-size:.74em}
+#sm .smo .btn[hidden]{display:none}
+.offb{display:block;height:3px;margin-top:10px;border-radius:3px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden}
+.offb i{display:block;height:100%;width:0;background:var(--gold-grad,var(--gold));transition:width .35s}
+#offm.ok .offb,#offm.ok #offgo{display:none}
+#offm.ok #offs:before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#5fb86d;vertical-align:.05em}
+
+/* stav na kolieskach: zelená bodka = stiahnuté, pulz = sťahuje sa */
+.ib.st{position:relative}
+.ib.st .offd{position:absolute;top:7px;right:6px;width:8px;height:8px;border-radius:50%;background:#7fd08a;box-shadow:0 0 0 1.5px var(--bg);display:none}
+.lang.st .gi{width:22px;height:22px;stroke-width:1.6}
+.lang.st .offr{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;transform:rotate(-90deg);stroke-dasharray:142;stroke-dashoffset:142;opacity:0;transition:stroke-dashoffset .35s,opacity .2s}
+.lang.st .offd{position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:#7fd08a;box-shadow:0 0 0 1.5px rgba(18,14,8,.85);display:none}
+.st.ok .offd{display:block}
+.lang.st.run .offr{opacity:1}
+.st.run .gi{animation:offpulse 1.4s ease-in-out infinite}
+.st[aria-expanded=true] .gi{transform:rotate(45deg)}
+.st .gi{transition:transform .3s cubic-bezier(.34,1.3,.5,1)}
+@keyframes offpulse{50%{opacity:.45}}
+
+/* zoznam: vymazanie postupu, o aplikácii */
+.sml-l{border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent);margin:0 -4px}
+.smi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:11px 6px;cursor:pointer;color:var(--ink);border-radius:10px;-webkit-tap-highlight-color:transparent}
+.smi+.smi{border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:0}
+.smi>.gi{flex:none;width:1.35em;height:1.35em;color:var(--gold,var(--acc));stroke-width:1.8}
+.smi>.gi:last-child{width:1.1em;height:1.1em;color:var(--mute);margin-left:auto}
+.smt{flex:1;min-width:0}
+.smt b{display:block;font:700 .72em Cinzel,Georgia,serif;letter-spacing:.08em;color:var(--ink)}
+.smt small{display:block;margin-top:2px;font-size:.84em;color:var(--mute);line-height:1.25}
+.smi:active{background:color-mix(in srgb,var(--gold,var(--acc)) 16%,transparent)}
+.smi:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+@media(hover:hover){.smi:hover{background:color-mix(in srgb,var(--gold,var(--acc)) 10%,transparent)}.fsb:hover:not(:disabled){border-color:var(--gold,var(--acc))}}
+
+/* o aplikácii */
+#sma{padding:6px 2px 10px}
+#sma h3{margin:2px 0 10px;font:700 1.02em Cinzel,Georgia,serif;letter-spacing:.06em;line-height:1.25;color:var(--gold,var(--acc))}
+#sma p{margin:0 0 10px;font-size:.92em;line-height:1.45;color:var(--ink)}
+#sma p:last-child{margin-bottom:0}
+#sma p b{font-weight:700}
+#sma .smf{color:var(--mute);font-size:.84em}
+
+@media(max-width:360px){.sg button{padding:7px 9px}.thg{gap:6px}}
+@media(prefers-reduced-motion:reduce){#sm.in{animation:none}.st .gi,.thc,.fsb,.sg button,.sw,.sw i{transition:none}.st.run .gi{animation:none}}
