@@ -3,12 +3,6 @@
    jazyk, téma, veľkosť písma, offline a inštalácia (logika je v install.js), vymazanie postupu, o aplikácii.
    Okno nemá tmavý podklad, takže zmenu témy a písma vidno hneď v texte za ním. */
 (function(){
-const RELEASES=[ /* najnovšie prvé; ukáže sa najviac 5 posledných. Pri novom vydaní pridaj záznam hore. */
- {v:'1.1.1',sk:'<p><b>Kľúčové slová sa sčítavajú</b><br>Opravené podľa pravidiel (Rulebook, s. 17): ak sa slovo opakuje, napríklad z rasy a pôvodu, počíta sa viackrát a bonus pri hode platí za každý výskyt. Súhrn postavy ukáže napr. „Athletics ×2“, dlaždica Slová počíta všetky výskyty a Analýza a hinty to berú ako výhodu, nie ako slabinu.</p>',en:'<p><b>Keywords now stack</b><br>Fixed to follow the rules (Rulebook, p. 17): when a keyword repeats, for example from race and origin, it counts once per copy and a roll bonus applies per copy. The Character summary shows e.g. “Athletics ×2”, the Words tile counts every copy, and Analysis and hints treat it as a strength, not a weakness.</p>'},
- {v:'1.1.0',sk:'<p><b>Automatický Story Tracker</b><br>Pokyny „Označ“ a „Odstráň“ v príbehu sa uplatnia samy, keď vstúpiš do odstavca alebo vyberieš cestu. Po zmene sa ukáže oznam s tlačidlom SPÄŤ. Podmienené pokyny ostávajú na ručné tlačidlo. V Nastaveniach ho môžeš vypnúť (Automatický tracker) a trackovať si všetko sám.</p><p><b>Analýza postavy a hinty</b><br>Každá postava má záložku Analýza: radar atribútov, HP, MOB a Brill v porovnaní s ostatnými, silné a slabé stránky, kľúčové slová a pokrytie oblastí. Pri tvorbe postavy (kroky 2–5) ti hinty radia, čo sa k tvojej voľbe hodí. Dajú sa vypnúť v Nastaveniach.</p><p><b>Družiny a analýza družiny</b><br>Vytvor si družinu (priečinok na postavy), pridávaj a odoberaj členov. Analýza družiny ukáže prehľad atribútov, opakujúce sa pôvody a profesie, chýbajúce oblasti a odporučí, akú postavu pridať ďalej.</p><p><b>Lore texty pri tvorbe postavy</b><br>Pri rase, pôvode, profesii aj spoločníkovi nájdeš rozbaľovací text „Lore · Čítať viac“ so svetom Evershade, po slovensky aj po anglicky.</p><p><b>Opravy</b><br>Opravené ukazovatele v porovnaní postavy (HP) a slovenské tlačidlá Story Trackera.</p><p class="smf">Analýza je orientačná a počíta z čísel v príručke, nie z oficiálnych pravidiel.</p>',en:'<p><b>Automatic Story Tracker</b><br>“Mark” and “Remove” instructions in the story apply themselves when you enter an entry or pick a choice. A notice with an UNDO button appears after each change. Conditional instructions keep their manual button. Turn it off in Settings (Auto Story Tracker) to track everything yourself.</p><p><b>Character analysis and hints</b><br>Every Character has an Analysis tab: attribute radar, HP, MOB and Brill compared with the rest, strengths and weaknesses, keywords and area coverage. While creating a Character (steps 2–5) hints suggest what fits your choices. They can be turned off in Settings.</p><p><b>Parties and Party analysis</b><br>Create a Party (a folder for Characters) and add or remove members. Party analysis shows the attribute overview, repeated origins and professions, missing areas and suggests which Character to add next.</p><p><b>Lore texts in Character creation</b><br>Races, origins, professions and Companions have a collapsible “Lore · Read more” text about the world of Evershade, in Slovak and English.</p><p><b>Fixes</b><br>Fixed the comparison bars in Character analysis (HP) and the Slovak Story Tracker buttons.</p><p class="smf">The analysis is a rough guide computed from handbook numbers, not official rules.</p>'}
-];
-const relHTML=l=>{const R=RELEASES.slice(0,5),h=l==='en'?'What’s new':'Čo je nové',vw=l==='en'?'Version':'Verzia';
- return '<h3>'+h+'<br>'+vw+' '+R[0].v+'</h3>'+R.map((r,i)=>(i?'<h4>'+vw+' '+r.v+'</h4>':'')+r[l]).join('')};
 const TT={
  sk:{t:'NASTAVENIA',lang:'JAZYK',th:'TÉMA',fs:'PÍSMO',
   thn:['Auto','Tmavá','Sépia','Svetlá'],fsm:'Zmenšiť písmo',fsp:'Zväčšiť písmo',fsr:'Obnoviť pôvodnú veľkosť písma',
@@ -16,8 +10,16 @@ const TT={
   clr:'Vymazať uložený postup',clrs:'História, záložky a tracker vo všetkých knihách',
   abt:'O aplikácii',abts:'Práva a ukladanie dát',ver:'Verzia',back:'Späť',close:'Zavrieť',open:'Nastavenia',
   q:'Vymazať postup, históriu, záložky a tracker vo všetkých knihách? Nastavenia zostanú. Toto sa nedá vrátiť.',y:'Vymazať',n:'Zrušiť',done:'Uložený postup je vymazaný.',
-  nw:'Čo je nové',nws:'Verzia '+RELEASES[0].v,
-   nwh:relHTML('sk'),
+  nw:'Čo je nové',nws:'Verzia 1.1.2',
+  nwh:'<h3>Čo je nové<br>Verzia 1.1.2</h3>'+
+   '<p><b>Opravy textov pri tvorbe postavy</b><br>Profesia dáva postave tri stromy (hlavný a dva vedľajšie), nie dva. Cestu si vyberáš z troch možností a nie je to strom. Opravené hinty aj štítky pri profesiách: pribudol Hlavný strom a Vedľajšie stromy.</p>'+
+   '<h3>Verzia 1.1.0</h3>'+
+   '<p><b>Automatický Story Tracker</b><br>Pokyny „Označ“ a „Odstráň“ v príbehu sa uplatnia samy, keď vstúpiš do odstavca alebo vyberieš cestu. Po zmene sa ukáže oznam s tlačidlom SPÄŤ. Podmienené pokyny ostávajú na ručné tlačidlo. V Nastaveniach ho môžeš vypnúť (Automatický tracker) a trackovať si všetko sám.</p>'+
+   '<p><b>Analýza postavy a hinty</b><br>Každá postava má záložku Analýza: radar atribútov, HP, MOB a Brill v porovnaní s ostatnými, silné a slabé stránky, kľúčové slová a pokrytie oblastí. Pri tvorbe postavy (kroky 2–5) ti hinty radia, čo sa k tvojej voľbe hodí. Dajú sa vypnúť v Nastaveniach.</p>'+
+   '<p><b>Družiny a analýza družiny</b><br>Vytvor si družinu (priečinok na postavy), pridávaj a odoberaj členov. Analýza družiny ukáže prehľad atribútov, opakujúce sa pôvody a profesie, chýbajúce oblasti a odporučí, akú postavu pridať ďalej.</p>'+
+   '<p><b>Lore texty pri tvorbe postavy</b><br>Pri rase, pôvode, profesii aj spoločníkovi nájdeš rozbaľovací text „Lore · Čítať viac“ so svetom Evershade, po slovensky aj po anglicky.</p>'+
+   '<p><b>Opravy</b><br>Opravené ukazovatele v porovnaní postavy (HP) a slovenské tlačidlá Story Trackera.</p>'+
+   '<p class="smf">Analýza je orientačná a počíta z čísel v príručke, nie z oficiálnych pravidiel.</p>',
   ab:'<h3>Lands of Evershade<br>Companion App</h3>'+
    '<p>Fanúšikovský sprievodca svetom Evershade: príbehy, tvorba postavy, pravidlá, komiks a Player’s Handbook. Po slovensky aj po anglicky a bez internetu.</p>'+
    '<p><b>Neoficiálny projekt.</b> Nie je spojený s tvorcami ani vydavateľmi Lands of Evershade. Pôvodné herné materiály, ilustrácie a názvy patria ich vlastníkom.</p>'+
@@ -29,8 +31,16 @@ const TT={
   clr:'Clear saved progress',clrs:'History, bookmarks and tracker in every book',
   abt:'About',abts:'Rights and how data is stored',ver:'Version',back:'Back',close:'Close',open:'Settings',
   q:'Clear progress, history, bookmarks and tracker in every book? Your settings stay. This cannot be undone.',y:'Clear',n:'Cancel',done:'Saved progress cleared.',
-  nw:'What’s new',nws:'Version '+RELEASES[0].v,
-   nwh:relHTML('en'),
+  nw:'What’s new',nws:'Version 1.1.2',
+  nwh:'<h3>What’s new<br>Version 1.1.2</h3>'+
+   '<p><b>Character creation text fixes</b><br>A profession gives a Character three trees (one Primary and two Secondary), not two. A path is chosen from three options and is not a tree. Fixed the hints and the profession card labels: they now show Primary tree and Secondary trees.</p>'+
+   '<h3>Version 1.1.0</h3>'+
+   '<p><b>Automatic Story Tracker</b><br>“Mark” and “Remove” instructions in the story apply themselves when you enter an entry or pick a choice. A notice with an UNDO button appears after each change. Conditional instructions keep their manual button. Turn it off in Settings (Auto Story Tracker) to track everything yourself.</p>'+
+   '<p><b>Character analysis and hints</b><br>Every Character has an Analysis tab: attribute radar, HP, MOB and Brill compared with the rest, strengths and weaknesses, keywords and area coverage. While creating a Character (steps 2–5) hints suggest what fits your choices. They can be turned off in Settings.</p>'+
+   '<p><b>Parties and Party analysis</b><br>Create a Party (a folder for Characters) and add or remove members. Party analysis shows the attribute overview, repeated origins and professions, missing areas and suggests which Character to add next.</p>'+
+   '<p><b>Lore texts in Character creation</b><br>Races, origins, professions and Companions have a collapsible “Lore · Read more” text about the world of Evershade, in Slovak and English.</p>'+
+   '<p><b>Fixes</b><br>Fixed the comparison bars in Character analysis (HP) and the Slovak Story Tracker buttons.</p>'+
+   '<p class="smf">The analysis is a rough guide computed from handbook numbers, not official rules.</p>',
   ab:'<h3>Lands of Evershade<br>Companion App</h3>'+
    '<p>A fan-made companion to the world of Evershade: stories, character creation, rules, the comic and the Player’s Handbook. In Slovak and English, and it works offline.</p>'+
    '<p><b>Unofficial project.</b> It is not affiliated with the creators or publishers of Lands of Evershade. The original game materials, artwork and names belong to their owners.</p>'+

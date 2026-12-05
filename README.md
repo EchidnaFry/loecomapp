@@ -42,7 +42,7 @@ A fan-made digital companion designed to make exploring, reading and playing *La
 - Navigate between pages using the built-in reader (buttons, swipe, or arrow keys on a keyboard).
 
 ### What's new (Settings → What's new)
-- The Settings panel lists the last 5 releases (SK/EN). Add a new entry at the top of `RELEASES` in `js/settings.js` with each release (and bump `APP_VERSION` in `js/version.js`).
+- Version 1.1.2 lists the changes in the Settings panel (SK/EN); update the text in `js/settings.js` (`nwh`) with each release.
 
 ### Story Tracker automation
 - Under every tracker instruction in a story there is a button (Mark / Unmark / Remove), and the Tracker panel shows all 26 slots.

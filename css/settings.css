@@ -129,4 +129,3 @@
 #upd button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 #sma .nw p>b:first-child{display:block;margin-bottom:2px;color:var(--gold,var(--acc))}
-#sma .nw h4{margin:22px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-family:Cinzel,serif;letter-spacing:.06em;font-size:.9em;color:var(--gold,var(--acc))}

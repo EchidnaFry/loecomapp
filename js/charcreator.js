@@ -34,9 +34,8 @@ function build(c){
  if(AT.includes(pa.a))at[AT.indexOf(pa.a)]++;
  let dv=r[3];if(pa.a==='DIV')dv=LAD[Math.min(LAD.indexOf(dv)+1,LAD.length-1)];
  if(c.mode===2)dv=null;
- const kwAll=[...r[7],...o.kw,...pr.kw],kwc={};kwAll.forEach(k=>{kwc[k]=(kwc[k]||0)+1});
- const kw=Object.keys(kwc);
- return{r,o,pr,pa,at,dv,kw,kwAll,kwc,hp:r[4],hpl:r[5],cards:[...r[6],`${pa.card} (${pa.cid})`],
+ const kw=[...new Set([...r[7],...o.kw,...pr.kw])];
+ return{r,o,pr,pa,at,dv,kw,hp:r[4],hpl:r[5],cards:[...r[6],`${pa.card} (${pa.cid})`],
   items:[o.item,pa.item,'Club / Staff Sling'],brill:c.mode===2?0:o.brill,adv:c.mode?c.ch+c.df:0,skill:c.r===5}}
 function sumLines(c){
  const b=build(c),cp=c.cm.map(i=>CCD.C[i]),L=[];
@@ -65,7 +64,7 @@ function sumLines(c){
  return[L,b]}
 function sumHTML(c){const[L,b]=sumLines(c);
  return L.map(([t,a])=>`<h2>${t}</h2><ul class="ck">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')+
- `<details class="kwd"><summary>Kľúčové slová (${b.kw.length})</summary>${b.kw.map(k=>`<p><b>${esc(k)}</b>${b.kwc[k]>1?' ×'+b.kwc[k]:''} – ${esc(CCD.KW[k]||'')}</p>`).join('')}</details>`}
+ `<details class="kwd"><summary>Kľúčové slová (${b.kw.length})</summary>${b.kw.map(k=>`<p><b>${esc(k)}</b> – ${esc(CCD.KW[k]||'')}</p>`).join('')}</details>`}
 function ccSave(){if(!ptOk(W)){toast('Najprv vyber Partnera');W.st=5;ccR();return}if(!psOk(W)){toast('Najprv priraď Personal Secret');W.st=6;ccR();return}const c=JSON.parse(JSON.stringify(W));delete c.sv;delete c.pk;delete c.vi;c.id=Date.now();c.nm=(W.nm||'').trim()||build(W).pa.n+' '+RC[W.r][0];c.st=0;S.chars.push(c);save();toast('Postava uložená');W.st=-1;ccR()}
 function ccOpen(i){W=JSON.parse(JSON.stringify(S.chars[i]));W.vi=i;W.st=8;W.sv=0;W.pk=0;ccR()}
 function ccDel(i){if(W.dl!==i){W.dl=i;ccR();clearTimeout(ccDel.t);ccDel.t=setTimeout(()=>{W.dl=null;if(W.st===-1)ccR()},3000);return}clearTimeout(ccDel.t);S.chars.splice(i,1);save();W=W0();W.st=-1;ccR();toast('Postava zmazaná')}
@@ -166,7 +165,7 @@ function sumLines(c){
 function sumHTML(c){const[L,b]=sumLines(c);
  const g=[im(IMG.race[c.r]),im(IMG.or[c.o],'ct'),im(IMG.prof[c.pr]),im(IMG.pa[c.pr][c.pa],'ct'),...c.cm.map(i=>im(IMG.co[i]))].join('');
  return `<div class="gal">${g}</div>`+L.map(([t,a])=>`<h2>${t}</h2>${t===psTitle()?psBox(c,W.st===8):`<ul class="ck">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`}`).join('')+
- loreBlock(c)+`<details class="kwd"><summary>${cl('Kľúčové slová','Keywords')} (${b.kw.length})</summary>${b.kw.map(k=>`<p><b>${esc(k)}</b>${b.kwc[k]>1?' ×'+b.kwc[k]:''} – ${esc(kwD(k))}</p>`).join('')}</details>`}
+ loreBlock(c)+`<details class="kwd"><summary>${cl('Kľúčové slová','Keywords')} (${b.kw.length})</summary>${b.kw.map(k=>`<p><b>${esc(k)}</b> – ${esc(kwD(k))}</p>`).join('')}</details>`}
 function ccR(){
  const st=W.st,h=[],hd=(n,t,s)=>h.push(`<div class="title" style="margin:6px 0 18px;font-size:1.1em"><small>${cl('KROK','STEP')} ${n}/7</small>${t}</div>${s?`<p class="n">${s}</p>`:''}`);
  if(st===-1){
@@ -190,7 +189,7 @@ function ccR(){
   h.push(nav(W.o!==null));
  }else if(st===4){
   hd(4,cl('PROFESIA A CESTA','PROFESSION AND PATH'),cl('Profesia musí byť odlišná od profesií ostatných postáv.','The profession must differ from the other Characters’ professions.'));h.push(dice('pr',12,cl('KOCKA D12','D12 ROLL')));
-  CCD.P.forEach((p,i)=>h.push(cardL('prof',p.n,W.pr===i,`ccSet('pr',${i});W.pa=null;ccR()`,IMG.prof[i],p.n,p.kw.join(' · '),chip([cl('Stromy','Trees')+': '+trS(p.tr)]))));
+  CCD.P.forEach((p,i)=>h.push(cardL('prof',p.n,W.pr===i,`ccSet('pr',${i});W.pa=null;ccR()`,IMG.prof[i],p.n,p.kw.join(' · '),chip([cl('Hlavný strom','Primary tree')+': '+p.n,cl('Vedľajšie stromy','Secondary trees')+': '+trS(p.tr)]))));
   if(W.pr!==null){h.push(`<h2>${cl('Cesta','Path')}</h2>`);CCD.P[W.pr].paths.forEach((p,i)=>h.push(card(W.pa===i,`ccSet('pa',${i})`,IMG.pa[W.pr][i],p.n+' ('+pathAttr(p)+')',pathD(p),chip([cl('Predmet','Item')+': '+p.item,p.card+' ('+p.cid+')']),'ct')))}
   h.push(nav(W.pa!==null));
  }else if(st===5){

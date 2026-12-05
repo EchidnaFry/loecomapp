@@ -97,17 +97,17 @@ function hintRace(){
  return h}
 function hintOrigin(){
  const rk=W.r!=null?RC[W.r][7]:[];
- let h=`<p>${cl('Pôvod nemení atribúty – dáva kľúčové slová, štartovný predmet a brill. Kľúčové slová sa sčítavajú: ak sa slovo opakuje (napr. z rasy), pri hodoch dostaneš bonus za každý výskyt (2× slovo = 2× bonus).','Origin does not change attributes – it gives keywords, a starting item and brill. Keywords stack: if a word repeats (e.g. from your race), a roll modifier applies once per copy (2× the word = 2× the bonus).')}</p>`;
+ let h=`<p>${cl('Pôvod nemení atribúty – dáva kľúčové slová, štartovný predmet a brill. Kľúčové slová sa nesčítavajú: ak sa slovo opakuje (napr. z rasy), nezískaš nič navyše.','Origin does not change attributes – it gives keywords, a starting item and brill. Keywords do not stack: if a word repeats (e.g. from your race), you gain nothing extra.')}</p>`;
  const u=[...new Set(usedO())];
  if(u.length)h+=`<p>${ic('warn','w')} ${cl('Už použité v tvojej družine (pôvod musí byť odlišný)','Already used in your Party (origin must differ)')}: ${J(u.map(i=>CCD.O[i].n))}.</p>`;
  const b3=CCD.O.filter(o=>o.brill>=3),b2=CCD.O.filter(o=>o.brill===2);
  h+=`<p>${cl('Najviac brill','Most brill')}: <b>${J(b3.map(o=>o.n))}</b> (3) · ${J(b2.map(o=>o.n))} (2).</p>`;
  if(W.r!=null){const ov=CCD.O.filter(o=>o.kw.some(k=>rk.includes(k)));
-  if(ov.length)h+=`<p>${cl('Zdvojí kľúčové slová rasy (bonus ×2 pri hodoch)','Doubles your race’s keywords (×2 bonus on rolls)')} (${J(rk)}): ${J(ov.map(o=>o.n))}.</p>`}
+  if(ov.length)h+=`<p>${cl('Prekrýva sa s kľúčovými slovami rasy','Overlaps with your race’s keywords')} (${J(rk)}): ${J(ov.map(o=>o.n))}.</p>`}
  return h+noParty()}
 function hintProf(){
  const have=new Set([...(W.r!=null?RC[W.r][7]:[]),...(W.o!=null?CCD.O[W.o].kw:[])]);
- let h=`<p>${cl('Profesia určuje dva stromy zručností a cestu, ktorá dáva +1 do atribútu, kartu a predmet. Hviezdičky ukazujú, ako dobre sa najlepšia cesta profesie hodí k tvojej rase','Profession sets two skill trees and a path that gives +1 to an attribute, a card and an item. Stars show how well the profession’s best path suits your race')} (${stars(3)} = ${cl('zosilní silný atribút','boosts a strong attribute')}).</p>`;
+ let h=`<p>${cl('Profesia ti dá tri stromy zručností: hlavný (má názov profesie) a dva vedľajšie. Z troch ciest si vyberieš jednu, ktorá dáva +1 do atribútu, kartu a predmet. Hviezdičky ukazujú, ako dobre sa najlepšia cesta profesie hodí k tvojej rase','Your profession gives you three skill trees: a Primary tree (named like the profession) and two Secondary trees. You pick one of three paths, which gives +1 to an attribute, a card and an item. Stars show how well the profession’s best path suits your race')} (${stars(3)} = ${cl('zosilní silný atribút','boosts a strong attribute')}).</p>`;
  if(W.r!=null&&W.r!==5){
   const rk=CCD.P.map((p,i)=>[p,...bestPath(W.r,p),i]),mx=Math.max(...rk.map(x=>x[2]));
   const top=rk.filter(x=>x[2]===mx&&!usedP().includes(x[3]));
@@ -120,7 +120,7 @@ function hintProf(){
  if(W.pr!=null)h+=`<p>${cl('Zameranie vybranej profesie','Focus of the chosen profession')}: ${areas(CCD.P[W.pr]).map(arN).join('; ')}.</p>`;
  return h+noParty()}
 function hintComp(){
- let h=`<p>${cl('Spoločník dopĺňa to, čo tvojej postave chýba. Porovnávam zamerania stromov profesií (boj, dištanc, podpora, úskoky).','A Companion fills what your Character lacks. I compare the focus of profession trees (combat, ranged, support, utility).')}</p>`;
+ let h=`<p>${cl('Spoločník dopĺňa to, čo tvojej postave chýba. Porovnávam zamerania vedľajších stromov profesií (boj, dištanc, podpora, úskoky).','A Companion fills what your Character lacks. I compare the focus of the professions’ Secondary trees (combat, ranged, support, utility).')}</p>`;
  if(W.pr==null)return h;
  const s=compSug(W.pr,W.cm);
  h+=`<p>${cl('Tvoja profesia pokrýva','Your profession covers')}: <b>${s.mine.map(arN).join('; ')}</b>.${s.miss.length?` ${cl('Chýba','Missing')}: ${s.miss.map(arN).join('; ')}.`:''}</p>`;
@@ -140,12 +140,12 @@ function chips(st){
   if(st===3&&(m=oc.match(/^ccSet\('o',(\d+)\)/))){const i=+m[1],o=CCD.O[i];
    if(uo.includes(i))chip(btn,ic('warn')+' '+cl('použité','used'),'w',cl('Iná postava v tvojej družine už má tento pôvod','Another Character in your Party already has this origin'));
    const ov=o.kw.filter(k=>rk.includes(k));
-   if(ov.length)chip(btn,'×2 '+esc(ov.join(', ')),'',cl('Toto kľúčové slovo už dáva rasa – bude ho mať 2×, takže bonus pri hodoch platí dvakrát','Your race already gives this keyword – you will have it twice, so its roll bonus applies twice'))}
+   if(ov.length)chip(btn,'= '+esc(ov.join(', ')),'w',cl('Toto kľúčové slovo už dáva rasa – nezískaš nič navyše','Your race already gives this keyword – nothing extra gained'))}
   else if(st===4&&(m=oc.match(/^ccSet\('pr',(\d+)\)/))){const i=+m[1],p=CCD.P[i];
    if(W.r!=null&&W.r!==5){const[,v]=bestPath(W.r,p);chip(btn,stars(v)+' '+cl('rasa','race'),'',cl('Zhoda najlepšej cesty profesie s atribútmi rasy','How well the profession’s best path suits your race’s attributes'))}
    if(up.includes(i))chip(btn,ic('warn')+' '+cl('použité','used'),'w',cl('Iná postava v tvojej družine už má túto profesiu','Another Character in your Party already has this profession'));
    const ov=p.kw.filter(k=>have.has(k));
-   if(ov.length)chip(btn,'×2 '+esc(ov.join(', ')),'',cl('Toto kľúčové slovo už máš z rasy alebo pôvodu – bude ho mať 2×, bonus pri hodoch platí dvakrát','You already have this keyword from race or origin – you will have it twice, so its roll bonus applies twice'))}
+   if(ov.length)chip(btn,'= '+esc(ov.join(', ')),'w',cl('Toto kľúčové slovo už máš z rasy alebo pôvodu','You already have this keyword from race or origin'))}
   else if(st===4&&W.pr!=null&&(m=oc.match(/^ccSet\('pa',(\d+)\)/))){const pa=CCD.P[W.pr].paths[+m[1]];
    if(W.r!=null&&W.r!==5){const v=fitVal(W.r,pa);chip(btn,stars(v)+' '+pa.a,'',v===3?cl('Zosilní silnú stránku rasy','Boosts a strong side of your race'):v===2?cl('Solídny základ rasy','A solid base from your race'):cl('Rasa je v tomto atribúte slabá – cesta ju len čiastočne dorovná','Your race is weak here – the path only partly makes up for it'))}}
   else if(st===5&&cmS&&(m=oc.match(/^ccTog\((\d+)\)/))){const cv=cmS.cov(+m[1]);
@@ -260,7 +260,7 @@ function analyse(c){
   ['Bite (B13)',1,'Navyše útok Bite.','Extra Bite attack.']].forEach(([k,s,sk,en])=>{if(cn.includes(k))(s>0?good:bad).push(cl(sk,en))});
  if(b.brill>=2)good.push(cl(`Štart s <b>${b.brill} brill</b>.`,`Starts with <b>${b.brill} brill</b>.`));
  const dup=[...new Set([...r[7],...b.o.kw,...b.pr.kw].filter((k,i,a)=>a.indexOf(k)!==i))];
- if(dup.length)good.push(cl(`Kľúčové slovo sa opakuje (<b>${J(dup.map(k=>k+' ×'+b.kwc[k]))}</b>) – pri hodoch s ním dostaneš bonus za každý výskyt.`,`A keyword repeats (<b>${J(dup.map(k=>k+' ×'+b.kwc[k]))}</b>) – roll modifiers using it apply once per copy.`));
+ if(dup.length)bad.push(cl(`Kľúčové slovo sa opakuje (<b>${J(dup)}</b>) – dostaneš menej rôznych slov.`,`A keyword repeats (<b>${J(dup)}</b>) – you get fewer different words.`));
  let fit;
  if(AT.includes(pa.a)){const i=AT.indexOf(pa.a),v=b.at[i],base=v-1;
   fit=base>=3?cl(`Cesta <b>${esc(pa.n)}</b> dáva +1 do ${pa.a}, v ktorom je rasa už silná (3 → ${v}). Silná špecializácia.`,`Path <b>${esc(pa.n)}</b> gives +1 to ${pa.a}, where the race is already strong (3 → ${v}). A strong specialisation.`)
@@ -275,7 +275,7 @@ function analysisHTML(c){
  const lab=AT.map((a,i)=>({t:a,n:String(b.at[i])}));
  let h=`<div class="advcard"><div class="advh2"><b>${cl('Profil postavy','Character profile')}</b><small>${cl('plná = výsledok · čiarkovaná = len rasa · stupnica 0–4','solid = result · dashed = race only · scale 0–4')}</small></div>`+
   `<div class="advrw">${radar(lab,[{v:baseA,cls:'rb'},{v:b.at,cls:'rv',dots:1}],AT.map((a,i)=>a+' '+b.at[i]).join(', '))}<div class="advks">`+
-  tile('HP',r[4],'HP Limit ×'+r[5])+tile('MOB',r[2],'')+tile('DIV',b.dv||'—',b.dv?(pDiv?cl('rasa '+r[3]+' + cesta','race '+r[3]+' + path'):cl('z rasy','from race')):cl('podľa padlej','as fallen'))+tile('Brill',b.brill,'')+tile(cl('Slová','Words'),b.kwAll.length,cl('kľúčové slová','keywords'))+tile(cl('Karty','Cards'),b.cards.length,cl('akčné','action'))+
+  tile('HP',r[4],'HP Limit ×'+r[5])+tile('MOB',r[2],'')+tile('DIV',b.dv||'—',b.dv?(pDiv?cl('rasa '+r[3]+' + cesta','race '+r[3]+' + path'):cl('z rasy','from race')):cl('podľa padlej','as fallen'))+tile('Brill',b.brill,'')+tile(cl('Slová','Words'),b.kw.length,cl('kľúčové slová','keywords'))+tile(cl('Karty','Cards'),b.cards.length,cl('akčné','action'))+
   `</div></div></div>`;
  /* 2) tabuľka atribútov + kocka DIV */
  const rowA=(k,r0,pl,tot)=>`<tr><th>${k}</th><td>${r0}</td><td>${pl?`<span class="advpl">+1</span>`:'·'}</td><td><b>${tot}</b></td><td class="advbar"><div><i style="width:${tot/4*100}%"></i></div></td></tr>`;
@@ -294,8 +294,8 @@ function analysisHTML(c){
   `<div class="advcard w"><div class="advh2"><b>${cl('Slabé stránky','Weaknesses')}</b></div><ul class="advl">${A.bad.length?A.bad.map(x=>li(x,'w')).join(''):li(cl('Žiadna výrazná slabina.','No notable weakness.'),'w')}</ul></div></div>`;
  /* 5) kľúčové slová */
  const seen={};[...r[7],...b.o.kw,...b.pr.kw].forEach(k=>seen[k]=(seen[k]||0)+1);
- h+=`<div class="advcard"><div class="advh2"><b>${cl('Kľúčové slová','Keywords')}</b><small>${cl('zlatý obrys ×2 = opakuje sa, bonus pri hodoch platí za každý výskyt','gold outline ×2 = repeated, roll bonus applies per copy')}</small></div><div class="advch">`+
-  Object.keys(seen).map(k=>`<i class="${seen[k]>1?'d':''}" title="${esc(kwD(k))}">${esc(k)}${seen[k]>1?' ×'+seen[k]:''}</i>`).join('')+`</div></div>`;
+ h+=`<div class="advcard"><div class="advh2"><b>${cl('Kľúčové slová','Keywords')}</b><small>${cl('prerušovaný obrys = opakuje sa, nepočíta sa dvakrát','dashed outline = repeated, not counted twice')}</small></div><div class="advch">`+
+  Object.keys(seen).map(k=>`<i class="${seen[k]>1?'d':''}" title="${esc(kwD(k))}">${esc(k)}</i>`).join('')+`</div></div>`;
  /* 6) pokrytie oblastí postavou a spoločníkmi */
  const cs=compSug(c.pr,c.cm);
  h+=`<div class="advcard"><div class="advh2"><b>${cl('Pokrytie oblastí','Area coverage')}</b><small>${cl('profesia · spoločník · chýba','profession · companion · missing')}</small></div><div class="advar">`+
@@ -414,7 +414,7 @@ sumHTML=function(c){const base=_sh(c);let a='';try{a=analysisHTML(c)}catch(e){co
  '.advmn{grid-template-columns:minmax(80px,1.1fr) 1.3fr 34px;row-gap:2px}.advmn small{grid-column:1/-1;text-align:left;font-size:.75em}.advmn.x .advmt i{background:#b3261e}'+
  '.advtwo{display:grid;grid-template-columns:1fr}@media(min-width:700px){.advtwo{grid-template-columns:1fr 1fr;gap:12px}}'+
  '.advl{list-style:none;margin:0;padding:0}.advl li{margin:0 0 .5em;display:flex;gap:8px;align-items:flex-start;font-size:.92em;line-height:1.4}.advl li .advi{margin-top:.2em}.advl li.g .advi{color:#4a8a4a}.advl li.w .advi{color:#b3261e}.advl li.i .advi{color:var(--gold,#b8892f)}'+
- '.advch{display:flex;flex-wrap:wrap;gap:6px}.advch i{font-style:normal;font-size:.8em;padding:4px 10px;border-radius:20px;background:var(--line);border:1px solid transparent}.advch i.d{background:transparent;border:1px solid var(--gold,#b8892f)}'+
+ '.advch{display:flex;flex-wrap:wrap;gap:6px}.advch i{font-style:normal;font-size:.8em;padding:4px 10px;border-radius:20px;background:var(--line);border:1px solid transparent}.advch i.d{background:transparent;border:1px dashed #b3261e}'+
  '.advar{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media(min-width:700px){.advar{grid-template-columns:repeat(4,1fr)}}'+
  '.advp2{border-radius:12px;padding:10px 8px;text-align:center;border:1px solid var(--line)}.advp2 .advi{width:1.3em;height:1.3em}.advp2 span{display:block;font-size:.78em;line-height:1.25;margin:3px 0}.advp2 em{font-style:normal;font-size:.68em;opacity:.75;font-family:Cinzel,serif;letter-spacing:.06em}'+
  '.advp2.m{background:color-mix(in srgb,var(--gold,#b8892f) 30%,transparent);border-color:var(--gold,#b8892f)}.advp2.m .advi{fill:currentColor}.advp2.c{background:color-mix(in srgb,var(--gold,#b8892f) 12%,transparent)}.advp2.x{border:1px dashed #b3261e;color:#b3261e}'+
