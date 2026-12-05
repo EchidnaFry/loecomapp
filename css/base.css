@@ -147,9 +147,3 @@ h2:after{content:"";flex:1;border-top:1px solid var(--line)}
 .ban{position:relative;height:92px;margin:-14px -18px 14px;overflow:hidden}
 .ban:before{content:"";position:absolute;inset:0;background:var(--art) var(--pos,center)/cover;filter:var(--artf)}
 .ban:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 35%,var(--bg))}
-
-/* Lore – rozbaľovací flavor text pod kartami v tvorbe postavy */
-.lore{margin:-4px 6px 12px;padding:8px 14px;border:1px dashed var(--line);border-radius:10px;background:transparent}
-.lore summary{cursor:pointer;font-family:Cinzel,serif;font-size:.72em;letter-spacing:.1em;opacity:.85}
-.lore p{margin:.6em 0 0;font-size:.92em;line-height:1.55;overflow-wrap:anywhere}
-.lore.lsum{margin:0 0 10px;background:var(--card)}
