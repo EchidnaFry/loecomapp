@@ -127,3 +127,6 @@
 #upd #updb{padding:7px 14px;border-radius:16px;background:var(--gold-grad);color:#241a0a;font:700 .8em Cinzel,Georgia,serif;letter-spacing:.06em}
 #upd #updx{width:30px;height:30px;text-align:center;line-height:30px;font-size:1.3em;color:var(--mute);border-radius:50%}
 #upd button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+#sma .nw p>b:first-child{display:block;margin-bottom:2px;color:var(--gold,var(--acc))}
+#sma .nw h4{margin:22px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-family:Cinzel,serif;letter-spacing:.06em;font-size:.9em;color:var(--gold,var(--acc))}

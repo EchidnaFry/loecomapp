@@ -21,6 +21,11 @@ A fan-made digital companion designed to make exploring, reading and playing *La
 ### Character Creator
 - Create your own character.
 - Explore races, backgrounds, classes and character options.
+- **Lore (flavor text)**: under every race, origin, profession and Companion there is a collapsible "Lore · Read more" section (SK/EN) with the world background from the Player's Handbook. The Summary also shows a "Your Character's lore" block. Texts live in `js/data/cc-lore.js`, keyed by the English name, so they are easy to edit.
+- **Parties (folders)**: on the Character Creator start screen create a Party; it works like a folder that records its Characters. Open a Party to see members, add a new Character straight into it, add an existing one, remove one, rename or delete the Party (Characters are kept, just unassigned). A Character can also be assigned to a Party in step 1 or in the Summary / saved view (Party selector). Hints and analysis use the members of the Character's Party (used origins/professions, missing areas, Party table). Party page has a Characters tab and an Analysis tab (overview tiles, average attribute radar with every member, area coverage, attribute heatmap table, Party check for repeated origins/professions, missing secrets and solo/Partner problems, and who to add next). Data: `S.parties` and `pid` on each Character (js/cc-advice.js).
+- No emoji: all icons, stars and markers are inline SVG. Radar charts use a true 0-4 scale on the four attributes; Divinum is shown as a die gauge.
+- **Hints (on/off)**: in steps 2–5 a "HINT" panel explains what the step decides and recommends options based on your earlier choices (paths that suit the race, origins/professions already used by saved characters, keyword overlaps, companions that fill a gap). Cards get small labels (★ fit, ⚠ used, = repeated keyword, + area covered). Turn hints off/on in Settings ("Character creator hints") or with the button in the panel. Logic: `js/cc-advice.js`.
+- **Analysis tab**: the Summary and every saved character have a "Summary | Analysis" tab bar. Analysis shows a radar chart of attributes (race only vs. result), stat tiles, an attribute-origin table, comparison bars (HP/MOB/brill), strengths and weaknesses cards, keyword chips, area coverage (profession / companion / missing), a Party table with attribute heatmap, and recommendation cards for the next Character. It is a rough guide computed from handbook numbers, not official rules.
 - Build your character using references to the Player's Handbook.
 - **7 steps**: character type → race → origin → profession and path → companions → **Personal Secret** → summary.
 - **Solo play with a Partner**: in the Companions step choose "Playing solo". You then must pick a humanoid Companion (pets cannot be Partners), confirm who the Partner is, and choose the Companion's highest Attribute from their physical card (the handbook has no card values). The summary tells you which Partner card (STR/AGI/INT/CHA) to attach (Handbook ch. 7, step g). The step stays locked and saving is blocked until this is complete.
@@ -35,6 +40,15 @@ A fan-made digital companion designed to make exploring, reading and playing *La
 ### Illustrated Comic
 - Read the 27-page *Initiation* comic.
 - Navigate between pages using the built-in reader (buttons, swipe, or arrow keys on a keyboard).
+
+### What's new (Settings → What's new)
+- The Settings panel lists the last 5 releases (SK/EN). Add a new entry at the top of `RELEASES` in `js/settings.js` with each release (and bump `APP_VERSION` in `js/version.js`).
+
+### Story Tracker automation
+- Under every tracker instruction in a story there is a button (Mark / Unmark / Remove), and the Tracker panel shows all 26 slots.
+- **Auto Story Tracker** (Settings, on by default): a plain instruction at the start of a paragraph ("Mark B in the Story Tracker") is applied when you enter the paragraph, and an instruction inside a choice ("Mark I … Go to 587") is applied when you pick that choice. A small notice with an UNDO button appears.
+- Never applied automatically: going back, re-showing the same paragraph (language switch, Continue), and conditional instructions (icon or colon in front, "If…", "(Requires…) Title – …"). Those keep their manual button. Going back does not undo marks – unmark by hand if you entered a paragraph by mistake.
+- Logic: `js/tracker.js`.
 
 ### Story history and bookmarks
 - Every entry you read is logged per book (newest first), and going back never erases it.

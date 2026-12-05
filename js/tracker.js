@@ -44,34 +44,82 @@ function draw(){const a=set(),t=T();
  document.querySelectorAll('.tkc').forEach(b=>{const k=b.dataset.k,L=b.dataset.l.split(''),t=T();
   if(k==='r'){b.classList.remove('on');b.innerHTML=IC(0)+' '+t.rg+' '+L[0]+'–'+L[1];return}
   if(k==='z'){b.innerHTML=IC(0)+' '+t.cl;return}
-  const all=L.every(has),none=L.every(l=>!has(l));
-  const done=k==='m'?all:none;b.classList.toggle('on',done);
-  b.innerHTML=(k==='m'?IC(1):IC(0))+' '+(k==='m'?t.m:t.u)+' '+L.join(', ')+(done?' ✓':'')})}
+  const o=b._o||[],sat=x=>x.v==='r'?false:x.v==='m'?x.ls.every(has):x.ls.every(l=>!has(l)),done=o.length&&o.every(sat);
+  b.classList.toggle('on',!!done);
+  b.innerHTML=(o[0]&&o[0].v==='m'?IC(1):IC(0))+' '+o.map(x=>x.v==='r'?t.rg+' '+x.ls[0]+'–'+x.ls[1]:(x.v==='m'?t.m:t.u)+' '+x.ls.join(', ')).join(' · ')+(done?' ✓':'')})}
 window.tkOpen=()=>{draw();document.getElementById('tk').classList.add('on')};
 window.tkClose=()=>document.getElementById('tk').classList.remove('on');
 window.tkReset=()=>{const t=T();ask(t.rq,t.y,t.n,()=>{set().length=0;save();draw()})};
 document.getElementById('tkg').addEventListener('click',e=>{const b=e.target.closest('.tkl');if(!b)return;put(b.dataset.l,!has(b.dataset.l));save();draw();if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')tkClose()});
-/* tlačidlá priamo pod textom: Mark / Unmark / Remove marks */
+/* tlačidlá priamo pod textom: Mark / Unmark / Remove marks.
+   Pokyn sa rozdelí na vety; každá veta so „Story Tracker“ dá jednu operáciu (označ / odznač písmená).
+   Regexy nepoužívajú \b (v JS nefunguje s „č“, preto sa slovenské „Označ“ predtým nikdy nerozpoznalo). */
+const NW='(?![\\p{L}\\p{N}])',RU=new RegExp('(^|[\\s:])(Unmark|Odznač|Zruš označenie)'+NW,'iu'),RM=new RegExp('(^|[\\s:])(Mark|Označ)'+NW,'u'),
+ RR=new RegExp('(^|[\\s:])(Remove|Odstráň)'+NW,'u');
+function ops(el){const c=el.cloneNode(true);c.querySelectorAll(':scope>span.m').forEach(x=>x.remove());
+ c.querySelectorAll('b').forEach(x=>{const t=x.textContent.trim();if(/^[A-Z]$/.test(t))x.replaceWith('\u2987'+t+'\u2988')});
+ const out=[];
+ c.textContent.split(/(?<=[.!?])\s*(?=[A-ZÀ-Ž\u2987])/u).forEach(sn=>{
+  if(!/Story Tracker/i.test(sn)||/Discovery|slot on Sheet/.test(sn))return;
+  const ls=[...sn.matchAll(/\u2987([A-Z])\u2988/g)].map(m=>m[1]);if(!ls.length)return;
+  if(RR.test(sn)){const m=sn.match(/\u2987([A-Z])\u2988([^\u2987]{0,14}?)\u2987([A-Z])\u2988/);
+   if(m&&/(\bto\b|až|\bdo\b|–|—|-)/.test(m[2]))out.push({v:'r',ls:[m[1],m[3]]});else out.push({v:'u',ls:ls});return}
+  if(RU.test(sn))out.push({v:'u',ls});
+  else if(RM.test(sn))out.push({v:'m',ls})});
+ return out}
 function chips(){const r=document.getElementById('r');if(!r)return;r.querySelectorAll('.tkc').forEach(x=>x.remove());
  [...r.querySelectorAll(':scope>p,:scope>.li,:scope>.ch,:scope .opts>.gc')].forEach(el=>{
   const tx=el.textContent;if(!/Story Tracker/i.test(tx))return;
   const L=[...el.querySelectorAll('b')].map(b=>b.textContent.trim()).filter(x=>/^[A-Z]$/.test(x));
-  let k=null,ls=null;
+  let k=null,ls=null,o=null;
   if(/Remove all marks|Remove all markers from the Story|Odstráň všetky značky/i.test(tx)&&!L.length){k='z';ls=['A','Z']}
-  else if(/(Remove|Odstráň)[^.]*(from slot|following marks|zo slotu|tieto značky)/i.test(tx)&&L.length>=2){k='r';ls=[L[0],L[1]]}
-  else if(/(^|[\s:])(Unmark|Odznač|Zruš označenie)\b/i.test(tx)&&L.length){k='u';ls=L}
-  else if(/(^|[\s:])(Mark|Označ)\b/.test(tx)&&L.length&&!/Discovery|slot on Sheet/.test(tx)){k='m';ls=L}
-  if(!k)return;
-  const b=document.createElement('button');b.type='button';b.className='tkc';b.dataset.k=k;b.dataset.l=ls.join('');
-  b.onclick=()=>{const l=b.dataset.l.split('');
-   if(k==='m')l.forEach(x=>put(x,!l.every(has)));
-   else if(k==='u')l.forEach(x=>put(x,l.some(has)?false:true));
+  else{o=ops(el);if(!o.length)return;k=o.length>1?'x':o[0].v==='r'?'rr':o[0].v;ls=o.map(x=>x.ls.join('')).join('|')}
+  const b=document.createElement('button');b.type='button';b.className='tkc';b.dataset.k=k;b.dataset.l=ls;if(o)b._o=o;
+  b.onclick=()=>{
+   if(o){const sat=x=>x.v==='r'?false:x.v==='m'?x.ls.every(has):x.ls.every(l=>!has(l)),done=o.every(sat);
+    o.forEach(x=>{if(x.v==='r'){const a=LET.indexOf(x.ls[0]),z=LET.indexOf(x.ls[1]);LET.slice(Math.min(a,z),Math.max(a,z)+1).forEach(y=>put(y,false))}
+     else x.ls.forEach(l=>put(l,done?x.v==='u':x.v==='m'))})}
    else if(k==='z')set().length=0;
-   else{const a=LET.indexOf(l[0]),z=LET.indexOf(l[1]);LET.slice(Math.min(a,z),Math.max(a,z)+1).forEach(x=>put(x,false))}
    save();draw();toast('Story Tracker: '+T().c(set().length))};
   el.after(b)});draw()}
-const g0=go;go=function(){const x=g0.apply(this,arguments);try{chips()}catch(e){}return x};
+/* ===== Automatika: pokyny v texte sa uplatnia samy (Nastavenia → Automatický tracker) =====
+   1) Samostatný odstavec, ktorý začína slovesom („Označ B v Story Tracker“, „Odstráň…“), sa uplatní pri vstupe do odstavca.
+   2) Pokyn vo voľbe s odkazom („Označ I… Choď na 587“) sa uplatní, keď voľbu vyberieš.
+   Nikdy sa neuplatňuje: pri „späť“, pri opätovnom vykreslení rovnakého odstavca (zmena jazyka, pokračovanie),
+   pri podmienených pokynoch (ikona alebo „:“ na začiatku, „Ak…“, „(Vyžaduje…) Názov – …“). Tie ostanú na tlačidlo.
+   Po zmene vyskočí oznam so tlačidlom SPÄŤ. */
+const TA={sk:{m:'zaznačené',u:'odznačené',undo:'SPÄŤ'},en:{m:'marked',u:'unmarked',undo:'UNDO'}};
+const autoOn=()=>S.tkauto!==false,snap=()=>set().slice();
+let pend=null;
+function applyOps(o){o.forEach(x=>{if(x.v==='r'){const a=LET.indexOf(x.ls[0]),z=LET.indexOf(x.ls[1]);LET.slice(Math.min(a,z),Math.max(a,z)+1).forEach(y=>put(y,false))}
+ else x.ls.forEach(l=>put(l,x.v==='m'))})}
+const RS=new RegExp('^(Mark|Označ|Unmark|Odznač|Zruš označenie|Remove|Odstráň)'+NW,'u');
+function autoOK(el){if(el.querySelector('[data-g]')||el.classList.contains('n')||el.classList.contains('g'))return false;
+ const c=el.cloneNode(true);const m=c.querySelector(':scope>span.m');if(m)m.remove();
+ const t=c.textContent.trim();return RS.test(t)&&!/\s[–—]\s/.test(t)}
+function flush(){if(!pend)return;const s0=pend.s,c=set(),add=c.filter(l=>!s0.includes(l)).sort(),rem=s0.filter(l=>!c.includes(l)).sort();pend=null;
+ if(!add.length&&!rem.length)return;
+ const t=TA[S.lang==='en'?'en':'sk'];let el=document.getElementById('tkundo');
+ if(!el){el=document.createElement('div');el.id='tkundo';el.setAttribute('role','status');document.body.appendChild(el)}
+ el.textContent='';const sp=document.createElement('span');
+ sp.textContent='Story Tracker: '+[add.length?t.m+' '+add.join(', '):'',rem.length?t.u+' '+rem.join(', '):''].filter(Boolean).join(' · ');
+ const b=document.createElement('button');b.type='button';b.textContent=t.undo;
+ b.onclick=()=>{const a=set();a.length=0;a.push(...s0);save();draw();el.classList.remove('on')};
+ el.append(sp,b);el.classList.add('on');clearTimeout(flush.t);flush.t=setTimeout(()=>el.classList.remove('on'),6500)}
+/* výber voľby: uplatní pokyny z toho istého prvku, keď má presne jeden odkaz */
+document.addEventListener('click',e=>{if(!autoOn())return;const a=e.target.closest&&e.target.closest('[data-g]'),r=document.getElementById('r');
+ if(!a||!r||!r.contains(a))return;const el=a.closest('.gc,.gb,.ch,.li,p');if(!el||el.classList.contains('gc'))return;
+ const g=new Set([...(el.dataset.g?[el.dataset.g]:[]),...[...el.querySelectorAll('[data-g]')].map(x=>x.dataset.g)]);if(g.size!==1)return;
+ let o;try{o=ops(el)}catch(_){return}if(!o.length)return;
+ if(!pend)pend={s:snap()};applyOps(o);save()},true);
+const g0=go;go=function(n){const p=P(),prev=p.cur,bk=arguments[2]===true,x=g0.apply(this,arguments);
+ try{if(x===false){if(pend){const a=set();a.length=0;a.push(...pend.s);save();draw()}pend=null;return x}
+  if(autoOn()&&!bk&&n!==prev){const r=document.getElementById('r'),o=[];
+   [...r.querySelectorAll(':scope>p,:scope>.li')].forEach(el=>{if(autoOK(el))o.push(...ops(el))});
+   if(o.length){if(!pend)pend={s:snap()};applyOps(o);save()}}
+  else pend=null;
+  chips();flush()}catch(e){}return x};
 const s0=startNew;startNew=function(){P().tk=[];return s0.apply(this,arguments)};
 const f0=refresh;refresh=function(){const x=f0.apply(this,arguments);draw();return x};
 const l0=applyLang;applyLang=function(){const x=l0.apply(this,arguments);try{draw()}catch(e){}return x};
